@@ -1,0 +1,79 @@
+/* ===== extras.css : laptop intro, theme + dim controls, scroll mouse ===== */
+html:not(.ex-ready) body::before{content:"";position:fixed;inset:0;background:#05050b;z-index:900}
+#loader{display:none!important} /* old book intro is hidden */
+
+/* ---------- Laptop intro ---------- */
+#pre{position:fixed;inset:0;z-index:900;background:radial-gradient(circle at 50% 38%,#1a1d2e,#05060c 72%);display:grid;place-items:center;transition:opacity .7s,visibility .7s;overflow:hidden}
+#pre.done{opacity:0;visibility:hidden}
+.stage{perspective:2400px;perspective-origin:50% 8%;padding-bottom:9vh;filter:drop-shadow(0 40px 40px rgba(0,0,0,.65));transition:transform .9s cubic-bezier(.65,0,.25,1),opacity .9s;animation:push 3s cubic-bezier(.2,.7,.2,1) backwards}
+#pre.zoom .stage{transform:scale(2.7);opacity:0}
+@keyframes push{from{transform:scale(.88) translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.lp{--w:min(660px,88vw);width:var(--w);height:calc(var(--w)*.625);position:relative;transform-style:preserve-3d}
+.lid{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:translateY(-3px) rotateX(-90deg);animation:lo 1.9s cubic-bezier(.3,.85,.3,1) .4s forwards}
+@keyframes lo{0%{transform:translateY(-3px) rotateX(-90deg)}74%{transform:translateY(-3px) rotateX(10deg)}100%{transform:translateY(-3px) rotateX(5deg)}}
+.scr{position:absolute;inset:0;background:#06070d;border:clamp(6px,1.5%,11px) solid #14151d;border-radius:16px 16px 0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 2px #3b3d4d;animation:glow 1s ease-out 2s forwards}
+@keyframes glow{to{box-shadow:0 0 0 2px #3b3d4d,0 0 90px rgba(150,170,255,.22)}}
+.wall{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 28% 18%,#222a48,transparent 60%),#090b14;animation:fi .9s ease-out 2.1s forwards}
+.bk{position:absolute;inset:0;background:linear-gradient(135deg,#d6d9ea,#8c90ab);border-radius:16px 16px 0 0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.bk i{width:11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff,#b2b6cc);opacity:.85}
+.win{position:absolute;left:8%;top:16%;width:64%;opacity:0;transform:translateY(12px);animation:fi .9s ease-out 2.2s forwards}
+.win small{display:block;color:#9aa4c7;letter-spacing:.3em;font:500 calc(var(--w)*.018) 'Space Grotesk',sans-serif;margin-bottom:.9em}
+.win h2{font:700 calc(var(--w)*.078)/1.05 'Space Grotesk',sans-serif;color:#fff;margin:0 0 .25em}
+.win p{color:#aeb2c8;font:400 calc(var(--w)*.026) Inter,sans-serif;margin:0 0 1.1em}
+.tags{display:flex;gap:.5em;flex-wrap:wrap}
+.tags span{padding:.35em .9em;border-radius:40px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#dfe2f0;font:500 calc(var(--w)*.017) 'Space Grotesk',sans-serif}
+.sgw{position:absolute;right:6%;bottom:5%}
+.sg{font-family:'Mrs Saint Delafield','Great Vibes',cursive;font-size:calc(var(--w)*.105);line-height:1.15;padding:0 .1em;color:#fff;white-space:nowrap;clip-path:inset(-20% 100% -20% 0)}
+.sgw svg{display:block;width:100%;height:calc(var(--w)*.02);margin-top:-.4em;overflow:visible}
+.sgw path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#pre.go .sg{animation:wr 1.4s cubic-bezier(.45,.05,.4,1) 2.8s forwards}
+#pre.go .sgw path{animation:ul .6s ease-out 4.1s forwards}
+.deck{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.58);transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(#aeb2c8,#dcdff0 25%,#d3d6e8);border-radius:0 0 24px 24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.kb{position:absolute;left:6%;right:6%;top:7%;height:50%;border-radius:6px;background:repeating-linear-gradient(0deg,transparent 0 17%,#c4c8dc 17% 21%),repeating-linear-gradient(90deg,transparent 0 5.8%,#c4c8dc 5.8% 7.4%),#222536}
+.tp{position:absolute;left:33%;width:34%;top:66%;height:26%;border-radius:8px;background:#c4c8dc;box-shadow:inset 0 0 0 1px #a4a9c4}
+.sndhint{position:fixed;bottom:5vh;left:50%;transform:translateX(-50%);z-index:950;padding:8px 18px;border-radius:40px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font:500 .85rem 'Space Grotesk',sans-serif;cursor:pointer;animation:fi .6s 1s both}
+@keyframes wr{to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes ul{to{stroke-dashoffset:0}}
+@keyframes fi{to{opacity:1;transform:none}}
+
+/* ---------- Light theme (dark is default) ---------- */
+html.light{--bg:#f3f2fa;--t:#17152b;--m:#5a5873}
+html.light .glass{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.5));border-color:rgba(60,50,120,.12);box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(60,50,120,.15)}
+html.light .blob{opacity:.2}
+html.light .btn.ghost{border-color:rgba(0,0,0,.25);color:var(--t)}
+html.light .marq span{background:rgba(255,255,255,.75);border-color:rgba(60,50,120,.15)}
+html.light .nav nav a:hover{color:#000}
+body{transition:background .5s,color .5s}
+
+/* ---------- Controls + dimmer ---------- */
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:400;transition:opacity .2s}
+#ctl{position:fixed;left:16px;bottom:16px;z-index:350;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:40px}
+#ctl button{background:none;border:0;font-size:1.25rem;cursor:pointer;color:var(--t);line-height:1;transition:transform .2s}
+#ctl button:hover{transform:scale(1.25) rotate(12deg)}
+#ctl input{width:90px;accent-color:var(--c);cursor:pointer}
+
+/* ---------- Computer mouse (moves only while scrolling) ---------- */
+#rat{position:fixed;left:0;top:0;width:44px;z-index:150;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+#rat svg{display:block;width:100%}
+#cord{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:149}
+.rip{position:fixed;width:14px;height:14px;border:2px solid var(--c);border-radius:50%;transform:translate(-50%,-50%);animation:rip .7s ease-out forwards;pointer-events:none;z-index:149}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(4.5);opacity:0}}
+@media(max-width:700px){#ctl input{width:60px}#rat{width:34px}}
+@media print{#rat,#cord,#ctl,#dim,#pre{display:none}}
+
+/* ---------- Search ---------- */
+#sbtn{background:none;border:1px solid rgba(255,255,255,.2);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--t);display:grid;place-items:center;transition:.25s}
+#sbtn:hover{border-color:var(--c);transform:scale(1.1)}
+html.light #sbtn{border-color:rgba(0,0,0,.22)}
+#srch{position:fixed;inset:0;z-index:450;background:rgba(5,5,11,.55);backdrop-filter:blur(6px);display:none;justify-content:center;align-items:flex-start;padding:12vh 5vw}
+#srch.on{display:flex}
+.sbox{width:min(640px,100%);padding:14px;border-radius:22px;overflow:visible}
+.sbox input{width:100%;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--t);font:500 1.05rem 'Space Grotesk',sans-serif;outline:0}
+.sbox input:focus{border-color:var(--c)}
+html.light .sbox input{background:rgba(255,255,255,.85);border-color:rgba(0,0,0,.15)}
+.sbox ul{list-style:none;margin-top:10px;max-height:50vh;overflow:auto}
+.sbox li{padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.sbox li:hover,.sbox li.sel{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.sbox li small{color:var(--m)}
+.sbox .none{padding:14px;color:var(--m)}
+.hit{outline:2px solid var(--c);box-shadow:0 0 44px color-mix(in srgb,var(--c) 60%,transparent)!important}
